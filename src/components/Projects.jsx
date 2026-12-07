@@ -72,22 +72,34 @@ const MORE = [
   },
 ];
 
-const SHOTS = [
-  "Web dashboard — breakdown & cost charts",
-  "Machine history report",
-  "Breakdown (BMR) list",
-  "Mobile — operator dashboard",
-  "Mobile — checklist screen",
-  "Mobile — Arabic layout",
-  "Mobile — technician repair form",
+const WEB_SHOTS = [
+  { src: "/screens/web-dashboard.jpg", label: "Web — plant dashboard, breakdown hours & cost" },
+  { src: "/screens/web-machine-history.jpg", label: "Web — machine history report" },
+  { src: "/screens/web-breakdowns.jpg", label: "Web — breakdown (BMR) requests" },
 ];
 
-function ScreenshotFrame({ label }) {
+const MOBILE_SHOTS = [
+  { src: "/screens/mob-operator-dashboard.jpg", label: "Mobile — operator dashboard" },
+  { src: "/screens/mob-operator-dashboard-ar.jpg", label: "Mobile — same screen, full Arabic RTL" },
+  { src: "/screens/mob-apm-schedule.jpg", label: "Mobile — checklists & APM schedule" },
+  { src: "/screens/mob-technician-home.jpg", label: "Mobile — technician: assigned repairs" },
+  { src: "/screens/mob-repair-form.jpg", label: "Mobile — technician repair form" },
+  { src: "/screens/mob-operator-report.jpg", label: "Mobile — operator breakdown report" },
+];
+
+function Shot({ src, label, tall }) {
   return (
-    <div className="glow-card flex aspect-video flex-col items-center justify-center gap-2 border-dashed p-4 text-center">
-      <span className="text-xs font-mono text-mist/70">screenshot placeholder</span>
-      <span className="text-sm text-mist">{label}</span>
-    </div>
+    <figure className="m-0">
+      <img
+        src={src}
+        alt={label}
+        loading="lazy"
+        className={`w-full rounded-xl border border-line object-cover object-top ${
+          tall ? "aspect-[9/19]" : "aspect-[16/10]"
+        }`}
+      />
+      <figcaption className="mt-2 text-xs text-mist">{label}</figcaption>
+    </figure>
   );
 }
 
@@ -180,9 +192,15 @@ export default function Projects() {
         {/* Screenshots */}
         <div className="mt-10">
           <h4 className="font-display text-lg font-semibold">Screens</h4>
+          <p className="mt-2 text-xs text-mist">Demo account and sample data.</p>
           <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {SHOTS.map((s) => (
-              <ScreenshotFrame key={s} label={s} />
+            {WEB_SHOTS.map((s) => (
+              <Shot key={s.src} {...s} />
+            ))}
+          </div>
+          <div className="mt-6 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6">
+            {MOBILE_SHOTS.map((s) => (
+              <Shot key={s.src} {...s} tall />
             ))}
           </div>
         </div>

@@ -1,0 +1,61 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (pointer: fine) {
+  a,
+  button {
+    cursor: none;
+  }
+}
+
+body {
+  background-color: #050505;
+}
+
+@layer components {
+  .eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full border border-line/80 bg-panel/80 px-3 py-1 text-xs font-mono text-mist;
+  }
+
+  .glow-card {
+    @apply rounded-2xl border border-line bg-panel/70 backdrop-blur-sm transition-shadow duration-300;
+  }
+
+  .glow-card:hover {
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16), 0 0 48px -14px rgba(255, 255, 255, 0.2);
+  }
+
+  .chip {
+    @apply rounded-lg border border-line bg-panel2 px-3 py-1.5 text-sm text-mist font-mono;
+  }
+
+  .btn-primary {
+    @apply rounded-full bg-white px-6 py-2.5 text-sm font-semibold text-black transition-transform duration-200 hover:scale-[1.03];
+  }
+
+  .btn-ghost {
+    @apply rounded-full border border-line px-6 py-2.5 text-sm font-semibold text-white/90 transition-colors duration-200 hover:border-white/50 hover:bg-white/5;
+  }
+
+  .section-pad {
+    @apply mx-auto max-w-6xl px-6 py-24 md:px-10;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      animation-duration: 0.001ms !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+}
+
+:focus-visible {
+  outline: 2px solid #9b5cf6;
+  outline-offset: 3px;
+  border-radius: 4px;
+}

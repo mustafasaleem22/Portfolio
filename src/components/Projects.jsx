@@ -29,6 +29,20 @@ const CHALLENGES = [
 
 const MORE = [
   {
+    title: "Proposal Pipeline v2 — LLM Job-Triage & Proposal App",
+    tag: "LLM · evaluated",
+    summary:
+      "A Streamlit app that takes a pasted job post or link and returns one of three decisions: Apply, Apply with questions, or Skip with a single stated reason, so time goes only to jobs worth pursuing.",
+    points: [
+      "Generates a tailored proposal for every job marked Apply, under a hard rule that it may only claim real past work. A dedicated claim checker verifies every claim against a record of completed projects before anything is shown.",
+      "One Pydantic schema per LLM step for typed, validated output, with a Gemini → Groq fallback chain when the primary model is unavailable.",
+      "Evaluated with 12 frozen test cases, an LLM-as-judge rubric and 100 pytest tests. Decisions matched expected outcomes on every recorded run, across 30+ live runs.",
+    ],
+    stack: ["Python", "Streamlit", "Pydantic", "Gemini", "Groq", "pytest"],
+    href: "https://github.com/mustafasaleem22/Proposals_Quest",
+    cta: "View code →",
+  },
+  {
     title: "Inbox Helper — Recruiter Inbox Triage",
     tag: "LLM · human-in-the-loop",
     summary:
@@ -69,6 +83,14 @@ const MORE = [
     stack: ["React Native", "JavaScript", "n8n", "Azure DevOps"],
     href: "https://apps.apple.com/us/app/diu-ai/id6780266208",
     cta: "View on the App Store →",
+  },
+  {
+    title: "Diviso — Group-Trip Bill Splitter",
+    tag: "Mobile · Android",
+    summary:
+      "A Flutter mobile app for splitting shared costs on group trips. Expenses are split only among the members who took part, with automatic rebalancing and settlement tracking.",
+    points: [],
+    stack: ["Flutter", "Dart", "Android"],
   },
 ];
 
@@ -247,7 +269,7 @@ export default function Projects() {
           </div>
           <h3 className="mt-6 font-display text-2xl font-semibold md:text-3xl">{p.title}</h3>
           <p className="mt-3 max-w-3xl text-mist">{p.summary}</p>
-          <ul className="mt-5 max-w-3xl space-y-3">
+          <ul className={`mt-5 max-w-3xl space-y-3 ${p.points.length ? "" : "hidden"}`}>
             {p.points.map((f) => (
               <li key={f} className="flex gap-3 text-sm leading-relaxed text-mist">
                 <span className="mt-1 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-white/40" />
@@ -262,14 +284,16 @@ export default function Projects() {
               </li>
             ))}
           </ul>
-          <a
-            href={p.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-ghost mt-6 inline-block"
-          >
-            {p.cta}
-          </a>
+          {p.href && (
+            <a
+              href={p.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-ghost mt-6 inline-block"
+            >
+              {p.cta}
+            </a>
+          )}
         </Reveal>
       ))}
     </section>
